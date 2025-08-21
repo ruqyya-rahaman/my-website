@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR CONSULTING</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    .navbar-toggler {
+      border-color: white;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    .main-section h2 {
+      font-size: 2.7rem;
+      line-height: 0.9;
+      margin-top: 12px;
+
+    }
+
+    .main-section p {
+      font-size: 1.0rem;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+
+    .main-section p:last-of-type {
+      margin-bottom: 40px;
+    }
+
+    /* button */
+    .btn-custom-teal {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      border: 2px solid #184a5e;
+      background: transparent;
+      z-index: 1;
+    }
+
+    .btn-custom-teal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #184a5e;
+      z-index: -1;
+      transform-origin: right;
+      transform: scaleX(1);
+      transition: transform 0.4s ease;
+    }
+
+    .btn-custom-teal:hover::before {
+      transform-origin: right;
+      transform: scaleX(0);
+    }
+
+    .btn-custom-teal:hover {
+      color: #000;
+    }
+
+    /* View Services */
+    .btn-outline-custom-teal {
+      position: relative;
+      overflow: hidden;
+      color: #184a5e;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      border: 2px solid #184a5e;
+      background: transparent;
+      z-index: 1;
+    }
+
+    .btn-outline-custom-teal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #184a5e;
+      z-index: -1;
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .btn-outline-custom-teal:hover::before {
+      transform-origin: left;
+      transform: scaleX(1);
+    }
+
+    .btn-outline-custom-teal:hover {
+      color: white;
+    }
+
+    .text-teal {
+      color: #08424f !important;
+    }
+
+    .featured-section {
+      background-color: #f1f1f1;
+      padding: 40px 0;
+    }
+
+    .featured-logos {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .featured-logos img {
+      height: 40px;
+    }
+
+    .challenge-icon {
+      height: 100px;
+    }
+
+    .line-under-icon {
+      display: block;
+      height: 5px;
+      width: 120px;
+      margin: 20px auto 15px;
+    }
+
+    .btn-light {
+      position: relative;
+      overflow: hidden;
+      color: #184a5e;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      border: 2px solid #184a5e;
+      background: '';
+      z-index: 1;
+    }
+
+    .btn-light::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #184a5e;
+      z-index: -1;
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .btn-light:hover::before {
+      transform-origin: left;
+      transform: scaleX(1);
+    }
+
+    .btn-light:hover {
+      color: white;
+    }
+
+    .btn-signup {
+      position: relative;
+      overflow: hidden;
+      color: #f0426c;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 26px;
+      border: 2px solid white;
+      background: white;
+      z-index: 1;
+      transition: color 0.4s ease;
+    }
+
+    .btn-signup::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 2px solid white;
+      background: #184a5e;
+      z-index: -1;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .btn-signup:hover::before {
+      transform: scaleX(1);
+    }
+
+    .btn-signup:hover {
+      color: white;
+    }
+
+    .logo-fix {
+      width: 350px;
+      height: 150px;
+      object-fit: contain;
+      background-color: white;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    .testimonial-section {
+      background-color: #08424f;
+      color: white;
+      padding: 100px 0;
+    }
+
+    .testimonial-wrapper {
+      max-width: 1000px;
+      margin: 95px auto 0 auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .testimonial-img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border: 4px solid white;
+      border-radius: 50%;
+    }
+
+    .testimonial-text {
+      max-width: 600px;
+      text-align: left;
+      font-size: 1.0rem;
+      line-height: 1.7;
+    }
+
+    .book-section {
+      background-color: #fff;
+      padding: 80px 0;
+    }
+
+    .book-image-wrapper {
+      background-color: #ed4266;
+      /* Pink background behind book */
+      display: inline-block;
+      padding: 20px;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .pink-bg {
+      background-color: #ec4266;
+      width: 29%;
+    }
+
+    .book-container {
+      position: relative;
+      width: 500px;
+      max-width: 90%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+
+    .book-image {
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+      width: 500px;
+      height: 600px;
+      margin: 50px 50px 50 50px;
+      position: relative;
+      left: 45%;
+      padding: 50px 50px 50px 50px;
+    }
+
+    .divider {
+      width: 150px;
+      height: 5px;
+      border-radius: 5px;
+      opacity: 10;
+      border-style: solid;
+    }
+
+    .sec {
+      margin-left: 0;
+      /* default for mobile */
+      padding: 20px;
+    }
+
+    @media (min-width: 992px) {
+
+      /* lg screens and above */
+      .sec {
+        margin-left: 300px;
+      }
+    }
+
+
+    .form-control {
+      border: 2px solid #184a5e;
+      font-size: 0.8rem;
+      z-index: 2;
+      width: 100%;
+      height: 45px;
+      color: #184a5e;
+
+    }
+
+    .image {
+      height: 100%;
+      width: auto;
+      object-fit: cover;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      z-index: 1;
+    }
+
+    .footer-green {
+      background-color: #0b3d42;
+      padding: 60px 0;
+      text-align: center;
+      color: white;
+      position: relative;
+      margin-top: -80px;
+      z-index: 2;
+    }
+
+    .button1 {
+      position: relative;
+      overflow: hidden;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 50px;
+      width: 100%;
+      color: rgb(245, 255, 236);
+      /* corrected 256 to 255 */
+      background: #ec4266;
+      border: 2px solid white;
+      text-align: center;
+      z-index: 1;
+      transition: color 0.4s ease;
+    }
+
+    .button1::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0b3d42;
+      z-index: -1;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .button1:hover::before {
+      transform: scaleX(1);
+    }
+
+    .button1:hover {
+      color: white;
+    }
+
+    .contact-form {
+      max-width: 400px;
+      margin: 0 auto;
+      margin: 10px 20px 20pxx 50px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- AOS scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.querySelectorAll('.slide-left').forEach(el => {
+      el.setAttribute('data-aos-delay', '0');
+    });
+    document.querySelectorAll('.slide-right').forEach(el => {
+      el.setAttribute('data-aos-delay', '300');
+    });
+    document.querySelectorAll('.slide-bottom').forEach(el => {
+      el.setAttribute('data-aos-delay', '500');
+    });
+
+    AOS.init({
+      duration: 800,
+      once: true
+    });
+  </script>
+
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg" style="background-color: #0d3b4d;">
+    <div class="container">
+      <img src="Layer 10.png" alt="AH" class="logo">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link text-white" href="#about">ABOUT</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">SERVICES</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#executive-coaching">Executive Coaching</a></li>
+              <li><a class="dropdown-item" href="#hr-transformation">HR Transformation</a></li>
+              <li><a class="dropdown-item" href="#leadership-development">Leadership Development</a></li>
+              <li><a class="dropdown-item" href="#career-development">Career Development</a></li>
+            </ul>
+          <li class="nav-item"><a class="nav-link text-white" href="#testimonials">TESTIMONIALS</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#book">MY BOOK</a></li>
+
+          <li class="nav-item">
+            <a class="btn btn-danger ms-2" href="#contact"> GET IN TOUCH </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Section -->
+  <div class="container py-5 main-section">
+    <div class="row align-items-center">
+      <div class="col-md-6" data-aos="fade-right">
+        <div class="img"><img src="Layer 11.png" alt="image" class="img-fluid"></div>
+        <p style="color: #08424f; margin-top: 40px;">
+          <b>TRANSFORMATIVE TALKS. IMPACTFUL WORKSHOPS. STRATEGIC COACHING </b>
+        </p>
+
+        <h2>Unlock <b> Leadership Excellence </b> &</h2>
+        <h2>Elevate <b>Team Performance</b>,<br> Today!</h2>
+
+        <p style="color: #08424f; margin-top: auto;"></p>
+        Award-winning Author, Career Architect, and C-Suite Success Coach, Asad Husain, empowers you to unleash your
+        potential and transform it into unparalleled success.
+        </p>
+        <a href="#contact" class="btn btn-custom-teal me-2">Get in Touch</a>
+        <a href="#about" class="btn btn-outline-custom-teal">View Services</a>
+      </div>
+      <div class="col-md-6 text-center" data-aos="fade-left">
+        <img src="img1.png" alt="image" class="img-fluid" />
+      </div>
+    </div>
+  </div>
+
+  <!--Logos Section -->
+  <section class="featured-section text-center py-4" data-aos="fade-up">
+    <p class="text-teal"><b>AS FEATURED IN</b></p>
+    <div class="featured-logos">
+      <img src="Layer 8.png" alt="Forbes">
+      <img src="Layer 12.png" alt="Fast Company">
+      <img src="Layer 13.png" alt="HR Director">
+      <img src="Layer 14.png" alt="HR">
+    </div>
+  </section>
+
+  <!-- Help Section -->
+  <section class="challenges">
+    <div class="container text-center">
+      <h6 class="text-uppercase mt-5 mb-3 text-teal"><b>How Can I Help?</b></h6>
+      <h2 style="font-size: 3.0rem; line-height: 1.4; margin-bottom: 80px;">
+        Do You or Your Team Face<br>
+        <strong style="font-size: 3.0rem;">These Critical Leadership Challenges?</strong>
+      </h2>
+
+      <div class="row">
+        <div class="col-md-4 mb-4 d-flex" data-aos="fade-right">
+          <div class="challenge-card text-center w-100">
+            <div class="text-center mb-3">
+              <img src="Layer 34.png" alt="HR Icon" style="height: 80px; display: block; margin: 0 auto;" />
+              <img src="Layer 21 copy 3.png" alt="Line Under Icon"
+                style="height: 4px; width: 140px; display: block; margin: 15px auto 10px;" />
+            </div>
+            <h5 class="fw-bold" style="color: #f0426c;">Transform Your <br> HR Department into <br> a Strategic
+              Powerhouse.</h5>
+            <div class="centered-list mt-3">
+              <ul class="list-unstyled">
+                <li>• Your HR isn’t aligned with <br> business goals?</li>
+                <li>• Your team lacks the skills to <br> perform at their best?</li>
+                <li>• You struggle to get clear insights <br> on team performance?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4 d-flex" data-aos="fade-center">
+          <div class="challenge-card text-center w-100">
+            <div class="text-center mb-3">
+              <img src="Layer 35.png" alt="HR Icon" style="height: 80px; display: block; margin: 0 auto;" />
+              <img src="Layer 21 copy 3.png" alt="Line Under Icon"
+                style="height: 4px; width: 140px; display: block; margin: 15px auto 10px;" />
+            </div>
+
+            <h5 class="fw-bold" style="color: #f0426c;">Empower Your <br> Leaders to Shape <br> the Future.</h5>
+            <div class="centered-list mt-3">
+              <ul class="list-unstyled">
+                <li>• You find decision-making in complex <br> environments overwhelming?</li>
+                <li>• You lack visionary leaders to drive <br> change?</li>
+                <li>• Your team struggles to adapt to <br> future trends?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4 d-flex" data-aos="fade-left">
+          <div class="challenge-card text-center w-100">
+            <div class="text-center mb-3">
+              <img src="Layer 36.png" alt="HR Icon" style="height: 80px; display: block; margin: 0 auto;" />
+              <img src="Layer 21 copy 3.png" alt="Line Under Icon"
+                style="height: 4px; width: 140px; display: block; margin: 15px auto 10px;" />
+            </div>
+            <h5 class="fw-bold" style="color: #f0426c;">Unlock the <br> Full Potential of <br> Your Career</h5>
+            <div class="centered-list mt-3">
+              <ul class="list-unstyled">
+                <li>• You’re unclear on your career path?</li>
+                <li>• You struggle to build visibility and <br> influence?</li>
+                <li>• You feel unfulfilled and <br> disconnected from your goals?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn btn-outline-custom-teal mt-4" style="margin:80px" href="#contact">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- work with Executive Coaching section-->
+  <section id="executive-coaching" style="background-color: #0d3b4d; color: white; padding: 80px 0;">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <div class="col-md-6 mb-4 mb-md-0 text-center" data-aos="fade-right">
+          <img src="Layer 24.png" alt="Coach Image" class="img-fluid" style="width: 80%; max-width: 450px;">
+        </div>
+        <div class="col-md-6 text-white" data-aos="fade-left">
+          <p class="text-uppercase fw-bold mb-2" style="color: #f0426c;">Work with Me</p>
+          <h2 style="font-size: 2.9rem;"><b>Executive Coaching:</b><br>Unlock Leadership<br> Excellence</h2>
+          <hr style="width: 150px; height: 3px; background-color: white; opacity: 1; margin-left: 0;" />
+          <p style="color: #f0426c; font-size: 1.7rem;" class="fw-semibold mt-3 mb-4">
+            Personalized coaching for senior <br> leaders navigating complex challenges.
+          </p>
+          <ul class="text-white mb-4" style="line-height: 1.8; font-size: 1.0rem; padding-left: 20px;">
+            <li><strong>1:1 Executive Coaching:</strong> Tailored development plans and <br> real-time decision-making
+              support.</li>
+            <li><strong>360 Feedback Assessments:</strong> Build self-awareness and <br> identify growth areas.</li>
+            <li><strong>Leadership Growth Frameworks:</strong> Define success metrics and <br> accountability
+              structures.</li>
+          </ul>
+          <a href="#contact" class="btn btn-light mt-4 px-4 py-2">SIGN ME UP</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- work with HR Transformation Section -->
+  <section id="hr-transformation" class="container my-5">
+    <div class="row align-items-center">
+      <div class="col-md-6" data-aos="fade-right">
+        <p class="text-uppercase fw-bold mb-2" style="color: #f0426c;">WORK WITH ME</p>
+        <h2><b>HR Transformation:</b><br>Build a Future-Ready <br> HR Function</h2>
+        <hr style="width: 150px; height: 3px; background-color:#0d3b4d; opacity: 1; margin-left: 0;" />
+        <p style="color: #f0426c; font-weight: 500;">We turn HR functions into strategic <br> powerhouses that drive
+          business performance <br> and organizational excellence.</p>
+
+        <h6 class="fw-bold">Executive Partnership</h6>
+        <ul>
+          <li>Strategic advisory for CPOs/CHROs to expand their impact</li>
+          <li>Build influential C-suite relationships</li>
+          <li>Navigate complex transformations</li>
+        </ul>
+
+        <h6 class="fw-bold">HR Strategy Design</h6>
+        <ul>
+          <li>Align HR capabilities with business priorities</li>
+          <li>Create scalable operating models</li>
+          <li>Develop future-ready talent frameworks</li>
+        </ul>
+
+        <h6 class="fw-bold">Performance Acceleration</h6>
+        <ul>
+          <li>Implement metrics that matter</li>
+          <li>Design high-impact HR programs</li>
+          <li>Build high-performing HR teams</li>
+        </ul>
+
+        <div class="p-3 mt-4" style="background-color: #08424f; color: white; width: 80%; margin-right: auto;">
+          <h6 class="fw-bold" style="color: #f0426c;">MEASURABLE IMPACT</h6>
+          <ul class="mb-0">
+            <li>Enhanced business performance through strategic HR <br> initiatives</li>
+            <li>Improved talent outcomes and leadership pipeline</li>
+            <li>Increased HR team effectiveness and credibility</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn btn-outline-custom-teal mt-4">SIGN ME UP</a>
+      </div>
+      <div class="col-md-6 text-center" data-aos="fade-left">
+        <img src="Layer 25.png" alt="HR Transformation Image" class="img-fluid mt-4 mt-md-0" />
+      </div>
+    </div>
+  </section>
+
+  <!-- work with Leadership Development -->
+  <section id="leadership-development" style="background-color: #ed4266; color: white; padding: 80px 0;">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <div class="col-md-6 mb-4 mb-md-0 text-center" data-aos="fade-right">
+          <img src="Layer 40.png" alt="team Image" class="img-fluid" style="width: 80%; max-width: 450px;">
+        </div>
+        <div class="col-md-6 text-white" data-aos="fade-left">
+          <p class="text-uppercase fw-bold mb-2" style="color: #08424f;">Work with Me</p>
+          <h2 style="font-size: 2.3rem;"><b>Leadership Development:</b><br>Cultivate Future-Ready <br> Leaders</h2>
+          <hr style="width: 150px; height: 3px; background-color: white; opacity: 1; margin-left: 0;" />
+          <p style="color: #08424f; font-size: 1.3rem;" class="fw-semibold mt-3 mb-4">
+            <b>Comprehensive Programas to develop <br> leadership capabilities across all levels.</b>
+          </p>
+          <ul class="text-white mb-5" style="line-height: 1.8; font-size: 1.0rem; padding-left: 20px;">
+            <li><strong>Leadership Capability Building:</strong> Targeted skill development <br> for current and future
+              leaders.</li>
+            <li><strong>Action Learning Projects:</strong> Experiential programs to apply <br> leadership skills.</li>
+            <li><strong>Succession Plannings:</strong> Ensure readliness for critical leadership <br> transitions.</li>
+          </ul>
+          <a href="#contact" class="btn btn-signup mt-4 px-4 py-2">SIGN ME UP</a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- work with Career Development -->
+  <section id="career-development" class="container my-5">
+    <div class="row align-items-center">
+      <div class="col-md-6" data-aos="fade-right">
+        <p class="text-uppercase fw-bold mb-2" style="color: #f0426c;">WORK WITH ME</p>
+        <h2 style="font-size: 2.3rem;"><b> Career Development:</b><br>Empower Individual <br> Growth</h2>
+        <hr style="width: 150px; height: 3px; background-color:#0d3b4d; opacity: 1; margin-left: 0;" />
+        <p style="color: #f0426c; font-size: 1.0rem; font-weight: 500;"><b>Programs to help employees to Navigate <br>
+            career growth while strengthening <br> organizational Capability.</b></p>
+        <ul>
+          <li><b>Career Pathways:</b> Design clear, actionable growth <br> frameworks</h6>
+          </li>
+          <li><b>Personal Branding Workshops:</b> Equip employees to enhance <br> visibility and influence.</li>
+          <li><b>Coaching Programs:</b> Tailored plans to guide career <br> transitions.</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline-custom-teal mt-4">SIGN ME UP</a>
+      </div>
+      <div class="col-md-6 text-center" data-aos="fade-left">
+        <img src="Layer 41.jpg" alt="HR Transformation Image" style="width: 80%; max-width: 450px;"
+          class="img-fluid mt-4 mt-md-0" />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Companies We've Impacted Section -->
+  <section class="featured-section text-center py-5" style="background-color: #f1f1f1;">
+    <p class="text-uppercase fw-bold text-teal mb-4">Companies We've Impacted</p>
+    <div class="container" data-aos="fade-down">
+      <div class="row justify-content-center align-items-center text-center g-4">
+        <div class="col-6 col-md-3">
+          <img src="Layer 26.png" alt="Mondelez" class="img-fluid logo-fix">
+        </div>
+        <div class="col-6 col-md-3">
+          <img src="Layer 28.png" alt="Transporeon" class="img-fluid logo-fix">
+          <div style="font-size: 0.75rem; color: #555;"></div>
+        </div>
+        <div class="col-6 col-md-3">
+          <img src="Layer 29.png" alt="Scilife" class="img-fluid logo-fix">
+        </div>
+        <div class="col-6 col-md-3">
+          <img src="Layer 27.png" alt="Meezan Bank" class="img-fluid logo-fix">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Testimonials Section -->
+  <section id="testimonials" class="testimonial-section">
+    <div class="container text-center" data-aos="fade-up">
+      <p class="text-uppercase fw-bold mb-2" style="color: #f0426c;">Success Stories</p>
+      <h2>Client <span style="font-weight: 900;">Testimonials</span></h2>
+
+      <div id="testimonialCarousel" class="carousel slide mt-5" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <!-- Testimonial 1 -->
+          <div class="carousel-item active">
+            <div class="testimonial-wrapper">
+              <div><img src="Layer 42.png" alt="Client" class="testimonial-img"></div>
+              <div class="testimonial-text">
+                <p>
+                  Asad earned my trust by partnering with me to tackle critical company <br>
+                  challenges, improve organizational health, and drive shareholder value.<br>
+                  His real-time feedback and coaching strengthened my leadership, and <br>
+                  his support in navigating tough conversations demonstrated his role as a <br>
+                  trusted advisor in building a mission-aligned culture.
+                </p>
+                <p class="fw-bold" style="color: #f0426c;">MIKE DUFFY, CEO AT ONTRAC</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="carousel-item">
+            <div class="testimonial-wrapper">
+              <div><img src="priya.jpg" alt="Client" class="testimonial-img"></div>
+              <div class="testimonial-text">
+                <p>
+                  Working with Asad transformed the way our leadership team operates.<br>
+                  His ability to identify blind spots and guide us through difficult changes <br>
+                  was invaluable. Our communication, trust, and results have never been stronger.
+                </p>
+                <p class="fw-bold" style="color: #f0426c;">PRIYA MEHTA, CHRO AT VISIONTECH</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="carousel-item">
+            <div class="testimonial-wrapper">
+              <div><img src="rajiv.jpg" alt="Client" class="testimonial-img"></div>
+              <div class="testimonial-text">
+                <p>
+                  Asad’s coaching style is firm yet empathetic. He empowered me to step <br>
+                  into a more strategic role, strengthened my confidence, and provided <br>
+                  frameworks that made a measurable difference to my performance.
+                </p>
+                <p class="fw-bold" style="color: #f0426c;">RAJIV MENON, VP OPERATIONS AT FINOVA</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="carousel-item">
+            <div class="testimonial-wrapper">
+              <div><img src="sara.jpg" alt="Client" class="testimonial-img"></div>
+              <div class="testimonial-text">
+                <p>
+                  From team alignment to strategic goal setting, Asad guided our senior <br>
+                  leadership through a journey of self-awareness and collective growth. <br>
+                  His insights created a ripple effect of positive change across the organization.
+                </p>
+                <p class="fw-bold" style="color: #f0426c;">SARA THOMPSON, DIRECTOR AT GREENHIVE</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 5 -->
+          <div class="carousel-item">
+            <div class="testimonial-wrapper">
+              <div><img src="mayank.jpg" alt="Client" class="testimonial-img"></div>
+              <div class="testimonial-text">
+                <p>
+                  What makes Asad stand out is his deep understanding of both people <br>
+                  and business. He helped us create a high-performance culture while <br>
+                  staying true to our values. Our employee satisfaction scores and <br>
+                  retention have improved significantly.
+                </p>
+                <p class="fw-bold" style="color: #f0426c;">OMAR KHALID, CEO AT INNOVEX SYSTEMS</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carousel controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" style="background-color: #f0426c;"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" style="background-color: #f0426c;"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!---book section--->
+  <div id="book" class="row g-0 align-items-center">
+    <div class="col-lg-6 d-flex justify-content-center pink-bg">
+      <div class="book-container" data-aos="fade-right">
+        <img src="Layer 39.png" alt="Careers Unleashed book" class="book-image">
+      </div>
+    </div>
+    <div class="col-lg-6 d-flex justify-content-center text-center text-lg-start" data-aos="fade-left">
+      <div class="sec">
+        <p style="color: #f0426c; font-weight: bold;">ASAD'S AWARD WINNING BOOK</p>
+
+        <h2>
+          <strong> Careers Unleashed:</strong> <br>
+          Take Control of Your<br> Career and Thrive
+        </h2>
+        <hr class="divider" style="background-color: #194b5f;">
+
+        <h5 style="margin-top: 15px; color: #f0426c; font-weight: bold;">Unlock Your Career Potential Today</h5>
+        <p style="margin-top: 15px;">
+          Careers Unleashed is an Amazon bestseller that has empowered countless professionals to break free from
+          career stagnation. Through actionable strategies and a transformative mindset, the book serves as a trusted
+          guide for unlocking true professional potential and achieving lasting success.
+        </p>
+        <a href="https://www.amazon.com/Careers-Unleashed-potential-extraordinary-success-ebook/dp/B0CGXNS3XV"
+          class="btn btn-outline-custom-teal mt-4" target="_blank" rel="noopener noreferrer">
+          BUY NOW
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Who Am I Section -->
+  <section id="about" style="background-color: #08424f; color: white; padding: 100px 0;">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Text Column -->
+        <div class="col-md-6" data-aos="fade-right">
+          <p class="text-uppercase fw-bold" style="color: #f0426c;">Who Am I</p>
+          <h2 style="font-size: 2.6rem;">
+            Meet <strong>Asad Husain</strong> Your <br>
+            Leadership & Career <strong>Catalyst</strong>
+          </h2>
+          <hr style="width: 150px; height: 3px; background-color: #f0426c; opacity: 1; margin-left: 0;" />
+
+          <p class="mt-4" style="line-height: 1.8;">
+            Asad Husain is a global leader with 30+ years of executive <br> experience across five continents,
+            driving transformation in <br> Fortune 500s, private equity, startups, and public sector <br> organizations.
+          </p>
+          <p style="line-height: 1.8;">
+            Known as the "CEO Whisperer," he advises CEOs and boards,<br> helping leaders navigate complexity,
+            foster growth, and unlock <br> potential.
+          </p>
+          <p style="line-height: 1.8;">
+            As a bestselling author of Careers Unleashed, his insights offer <br> professionals a clear roadmap for
+            career success,
+            with his thought <br> leadership featured in top business publications worldwide.
+          </p>
+        </div>
+
+        <!-- Image Column -->
+        <div class="col-md-6 text-center" data-aos="fade-left">
+          <img src="Layer 33.jpg" alt="Asad Husain" class="img-fluid" style="max-width: 450px; border-radius: 10px;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- get in touch -->
+  <div class="d-flex align-items-stretch justify-content-between bg-white text-dark"
+    style="height: 100vh; position: relative; overflow: hidden;" id="contact">
+
+    <div class="col-lg-6 p-5 z-2" style="z-index: 2;" data-aos="fade-right">
+      <p class="highlight contact-form">GET IN TOUCH</p>
+      <h3 class="contact-form">LET'S CONNECT</h3>
+      <hr class="divider" style="background-color: #184a5e; margin-left: 130px;">
+      <div class="mb-2">
+        <form id="contactForm" class="contact-form">
+          <p id="statusMsg" style="color: green; font-weight: bold;"></p>
+
+          <div class="mb-3">
+            <input type="text" class="form-control" name="fullname" placeholder="Full Name" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control" name="email" placeholder="Email Address" required>
+          </div>
+          <div class="mb-3">
+            <input type="text" class="form-control" name="organization" placeholder="Organization" required>
+          </div>
+          <div class="mb-3">
+            <select class="form-control" name="services" required>
+              <option value="">Services I'm Interested In</option>
+              <option value="Executive Coaching">Executive Coaching</option>
+              <option value="HR Transformation">HR Transformation</option>
+              <option value="Leadership Development">Leadership Development</option>
+              <option value="Career Development">Career Development</option>
+            </select>
+          </div>
+          <button type="submit" class="button1">SUBMIT</button>
+        </form>
+      </div>
+    </div>
+
+
+    <div class="col-lg-6 p-0 position-relative">
+      <img src="Layer 38.png" alt="HR Transformation" class="image" />
+    </div>
+  </div>
+  <div class="footer-green">
+  </div>
+
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+  <script>
+    // Initialize EmailJS with your public key
+    (function () {
+      emailjs.init('x8wNOgupjbjslWXz5');
+    })();
+
+    // Form submit handler
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault(); // prevent default form submission
+
+      emailjs.sendForm('service_ynt7zbb', 'template_3yruv3m', this)
+        .then(function () {
+          document.getElementById('statusMsg').innerText = "Message sent!";
+          document.getElementById('contactForm').reset();
+        }, function (error) {
+          document.getElementById('statusMsg').innerText = "Failed to send message.";
+          console.error(error);
+        });
+    });
+  </script>
+
+
+</body>
+
+</html>
